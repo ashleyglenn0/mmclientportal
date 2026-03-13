@@ -13,6 +13,8 @@ const NAV_ITEMS = [
   { key: "incidents",      label: "Incidents",      icon: "⚠" },
   { key: "messages",       label: "Messages",       icon: "◎" },
   { key: "feedback",       label: "Feedback",       icon: "✎" },
+  { key: "staff_summary",  label: "Staff Summary",  icon: "◎" },
+  { key: "post_event",     label: "Post-Event",     icon: "◈" },
 ];
 
 export default function Shell({ activePage, setActivePage, clientRecord, children }) {

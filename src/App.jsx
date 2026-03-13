@@ -15,7 +15,9 @@ import Deliverables from "./pages/Deliverables";
 import Milestones   from "./pages/Milestones";
 import Incidents    from "./pages/Incidents";
 import Messages     from "./pages/Messages";
-import Feedback     from "./pages/Feedback";
+import Feedback        from "./pages/Feedback";
+import StaffSummary    from "./pages/Staffsummary";
+import PostEventSummary from "./pages/PostEventSummary";
 
 export default function App() {
   const { user, clientRecord, loadingClient } = useAuth();
@@ -121,14 +123,16 @@ export default function App() {
     milestones:   <Milestones   {...pageProps} />,
     incidents:    <Incidents    {...pageProps} />,
     messages:     <Messages     {...pageProps} />,
-    feedback:     <Feedback     {...pageProps} />,
+    feedback:        <Feedback        {...pageProps} />,
+    staff_summary:   <StaffSummary    {...pageProps} />,
+    post_event:      <PostEventSummary {...pageProps} />,
   };
 
   return (
     <Shell activePage={activePage} setActivePage={setActivePage} clientRecord={clientRecord}>
       <style>{"* { box-sizing: border-box; margin: 0; padding: 0; } @keyframes spin { to { transform: rotate(360deg); } }"}</style>
       {dataLoaded || activePage === "messages" || activePage === "feedback"
-        ? pages[activePage]
+        ? pages[activePage] || null
         : (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "60vh" }}>
             <Spinner size={32} />
